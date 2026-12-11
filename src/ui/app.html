@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TabDock — Keyword &amp; App Tab Manager</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../icons/icon32.png" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <script type="module" src="theme-init.js"></script>
+</head>
+<body data-mode="tab">
+  <div class="app-shell">
+    <!-- Top App Bar -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <img class="brand-logo" src="../../icons/icon48.png" alt="TabDock" />
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1 class="brand-title">TabDock</h1>
+            <span class="profile-badge" title="Each Edge profile runs its own isolated workspace across all active windows in that profile">
+              Profile Workspace
+            </span>
+          </div>
+          <div id="liveSummary" class="live-summary-line">Scanning active windows and tabs…</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btnOpenWindow" class="icon-btn" type="button" title="Open as standalone normal window (Alt+Shift+B)" aria-label="Open as standalone window"></button>
+        <button id="btnOpenTab" class="icon-btn" type="button" title="Open as full browser tab (Alt+Shift+T)" aria-label="Open as browser tab"></button>
+        <button id="btnOpenSidePanel" class="icon-btn" type="button" title="Open in Edge Side Panel" aria-label="Open in Edge Side Panel"></button>
+        <button id="btnManageRules" class="btn btn-tonal btn-sm" type="button" title="Create and manage #keyword rules">
+          #Rules
+        </button>
+        <button id="btnThemeGallery" class="icon-btn" type="button" title="Themes (Material 3 &amp; VS Code styles)" aria-label="Choose theme"></button>
+        <button id="btnThemeToggle" class="icon-btn" type="button" title="Quick flip Light / Dark theme" aria-label="Toggle light/dark"></button>
+        <button id="btnSettings" class="icon-btn" type="button" title="Settings &amp; profile backup" aria-label="Settings"></button>
+      </div>
+    </header>
+
+    <!-- Search, Views & Multi-Tag Filter Controls -->
+    <section class="controls-panel" aria-label="Search and classification filters">
+      <div class="search-view-row">
+        <div class="search-pill">
+          <span id="searchIconSlot"></span>
+          <input
+            id="searchInput"
+            type="search"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Search keywords, #Youtube, @amazon, is:audio, -shorts…"
+            aria-label="Search tabs by keyword, #tag, or app"
+          />
+          <button id="btnSaveSearchRule" class="btn btn-tonal btn-sm" type="button" hidden title="Save this keyword search as a persistent #tag rule">
+            + Save #tag
+          </button>
+          <button id="btnClearSearch" class="icon-btn small" type="button" hidden aria-label="Clear search"></button>
+          <span class="kbd-hint" title="Press / to focus search">/</span>
+        </div>
+
+        <nav class="segmented-group" aria-label="View mode">
+          <button class="seg-btn active" type="button" data-view="apps">Apps</button>
+          <button class="seg-btn" type="button" data-view="tags">#Keywords</button>
+          <button class="seg-btn" type="button" data-view="windows">Windows</button>
+          <button class="seg-btn" type="button" data-view="tasks">Task Manager</button>
+        </nav>
+      </div>
+
+      <!-- #Tag Filter Chips -->
+      <div class="filter-rail">
+        <div id="tagChipsContainer" class="chip-scroll" aria-label="Filter by #keyword tags"></div>
+        <div class="rail-right">
+          <button id="btnMatchMode" class="match-mode-btn" type="button" title="Toggle how multiple selected #tags combine">
+            Match: ANY
+          </button>
+          <button id="btnNewRuleQuick" class="btn btn-outlined btn-sm" type="button">
+            + #Keyword
+          </button>
+        </div>
+      </div>
+
+      <!-- Status Chips -->
+      <div class="filter-rail">
+        <div id="stateChipsContainer" class="chip-scroll" aria-label="Filter by tab state"></div>
+      </div>
+    </section>
+
+    <!-- Results Bar -->
+    <div class="results-bar">
+      <div id="resultsCount">0 matching tabs</div>
+      <div class="results-actions">
+        <button id="btnSelectAllVisible" class="btn btn-outlined btn-sm" type="button">Select filtered</button>
+        <button id="btnGatherFiltered" class="btn btn-tonal btn-sm" type="button" title="Move all currently matching tabs from multiple windows into one new Edge window">
+          Gather to window
+        </button>
+        <button id="btnGroupFiltered" class="btn btn-outlined btn-sm" type="button" title="Group matching tabs in Edge tab strip">
+          Edge group
+        </button>
+        <button id="btnSleepFiltered" class="btn btn-outlined btn-sm" type="button" title="Put background matching tabs to sleep to free RAM">
+          Sleep filtered
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Scrollable Viewport -->
+    <main id="mainContent" class="main-content" tabindex="-1"></main>
+  </div>
+
+  <!-- Contextual Floating Bulk Action Bar -->
+  <div id="bulkBar" class="bulk-bar" hidden>
+    <span id="bulkCount" class="bulk-count">0 selected</span>
+    <button id="btnBulkTag" class="btn btn-outlined btn-sm" type="button">+ #Tag</button>
+    <button id="btnBulkGather" class="btn btn-outlined btn-sm" type="button">Gather window</button>
+    <button id="btnBulkGroup" class="btn btn-outlined btn-sm" type="button">Edge group</button>
+    <button id="btnBulkSleep" class="btn btn-outlined btn-sm" type="button">Sleep</button>
+    <button id="btnBulkMute" class="btn btn-outlined btn-sm" type="button">Mute</button>
+    <button id="btnBulkClose" class="btn btn-danger-tonal btn-sm" type="button">Close</button>
+    <button id="btnBulkClear" class="btn btn-text btn-sm" type="button">Clear</button>
+  </div>
+
+  <!-- #Keyword Rules Manager Dialog -->
+  <dialog id="rulesDialog" class="md-dialog">
+    <div class="dialog-header">
+      <h2>Keyword Classification Rules (#Tags)</h2>
+      <button id="btnCloseRulesDialog" class="icon-btn small" type="button" aria-label="Close"></button>
+    </div>
+    <div class="dialog-body">
+      <form id="ruleForm" class="field-group">
+        <input type="hidden" id="ruleEditId" />
+        <div class="field-group">
+          <label class="field-label" for="ruleTagInput">#Tag Name (e.g. #YouTube, #Research, #Amazon)</label>
+          <input id="ruleTagInput" class="md-input" type="text" placeholder="#anykeyword" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="ruleKeywordsInput">Keywords or Domains (comma-separated, supports /regex/)</label>
+          <input id="ruleKeywordsInput" class="md-input" type="text" placeholder="youtube.com, youtu.be, tutorial" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="ruleScopeSelect">Match Against</label>
+          <select id="ruleScopeSelect" class="md-select">
+            <option value="all">Title, URL &amp; Domain (Recommended)</option>
+            <option value="url">URL &amp; Domain only</option>
+            <option value="title">Page Title only</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <span class="field-label">Tag Color</span>
+          <div id="ruleColorSwatches" class="color-swatches"></div>
+        </div>
+        <div class="results-actions">
+          <button id="btnSaveRuleSubmit" class="btn btn-filled btn-sm" type="submit">Save #Keyword Rule</button>
+          <button id="btnCancelRuleEdit" class="btn btn-text btn-sm" type="button" hidden>Cancel edit</button>
+        </div>
+      </form>
+
+      <div class="field-group">
+        <div class="rules-list-header">
+          <span class="field-label">Active Profile Rules</span>
+          <button id="btnResetRules" class="btn btn-text btn-sm" type="button">Restore defaults</button>
+        </div>
+        <div id="rulesListContainer" class="field-group"></div>
+      </div>
+    </div>
+    <div class="dialog-footer">
+      <button id="btnDoneRulesDialog" class="btn btn-filled" type="button">Done</button>
+    </div>
+  </dialog>
+
+  <!-- Quick Add Manual #Tag Dialog -->
+  <dialog id="quickTagDialog" class="md-dialog">
+    <div class="dialog-header">
+      <h2 id="quickTagTitle">Add #Keyword Tag</h2>
+      <button id="btnCloseQuickTag" class="icon-btn small" type="button" aria-label="Close"></button>
+    </div>
+    <form id="quickTagForm">
+      <div class="dialog-body">
+        <div id="quickTagTargetLabel" class="live-summary-line"></div>
+        <div class="field-group">
+          <label class="field-label" for="quickTagInput">Enter #tag (e.g. #urgent, #WatchLater, #anykeyword)</label>
+          <input id="quickTagInput" class="md-input" type="text" placeholder="#anykeyword" required />
+        </div>
+        <div id="quickTagSuggestions" class="chip-scroll"></div>
+      </div>
+      <div class="dialog-footer">
+        <button id="btnCancelQuickTag" class="btn btn-text" type="button">Cancel</button>
+        <button class="btn btn-filled" type="submit">Apply Tag</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Settings & Profile Config Dialog -->
+  <dialog id="settingsDialog" class="md-dialog">
+    <div class="dialog-header">
+      <h2>Settings &amp; Profile Preferences</h2>
+      <button id="btnCloseSettings" class="icon-btn small" type="button" aria-label="Close"></button>
+    </div>
+    <div class="dialog-body">
+      <div class="field-group">
+        <label class="field-label" for="settingTheme">Theme (Material 3 &amp; VS Code Styles)</label>
+        <select id="settingTheme" class="md-select">
+          <option value="system">System (Auto Light / Dark)</option>
+          <option value="light">Light Theme</option>
+          <option value="dark">Dark Theme</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="settingClickMode">Default Toolbar Icon Click Mode</label>
+        <select id="settingClickMode" class="md-select">
+          <option value="popup">Quick Popup (with Pop-out Window button)</option>
+          <option value="window">Standalone Normal Window</option>
+          <option value="tab">Full Browser Tab</option>
+          <option value="sidepanel">Edge Side Panel</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="settingDefaultView">Default Tab Organizer View</label>
+        <select id="settingDefaultView" class="md-select">
+          <option value="apps">Apps (Cross-window App grouping)</option>
+          <option value="tags">#Keywords (Tag groups)</option>
+          <option value="windows">Windows</option>
+          <option value="tasks">Task Manager</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="settingAppAliases">Custom App Aliases (one per line: domain = App Name)</label>
+        <textarea id="settingAppAliases" class="md-textarea" rows="3" placeholder="aws.amazon.com = AWS&#10;internal.company.com = Intranet"></textarea>
+      </div>
+      <div class="field-group">
+        <label>
+          <input id="settingHideSelf" type="checkbox" /> Hide TabDock's own window/tab from the tab list
+        </label>
+        <label>
+          <input id="settingConfirmClose" type="checkbox" /> Confirm before closing multiple tabs at once
+        </label>
+      </div>
+      <div class="field-group">
+        <span class="field-label">Share Rules Across Edge Profiles</span>
+        <div class="results-actions">
+          <button id="btnExportConfig" class="btn btn-outlined btn-sm" type="button">Export JSON</button>
+          <button id="btnImportConfig" class="btn btn-outlined btn-sm" type="button">Import JSON</button>
+          <input id="importConfigFile" type="file" accept="application/json,.json" hidden />
+        </div>
+      </div>
+    </div>
+    <div class="dialog-footer">
+      <button id="btnSaveSettings" class="btn btn-filled" type="button">Save Settings</button>
+    </div>
+  </dialog>
+
+  <!-- Theme Gallery Dialog (Material 3 & VS Code Styles) -->
+  <dialog id="themeDialog" class="md-dialog">
+    <div class="dialog-header">
+      <h2>Appearance &amp; Themes</h2>
+      <button id="btnCloseThemeDialog" class="icon-btn small" type="button" aria-label="Close"></button>
+    </div>
+    <div id="themeDialogBody" class="dialog-body"></div>
+    <div class="dialog-footer">
+      <button id="btnDoneThemeDialog" class="btn btn-filled" type="button">Done</button>
+    </div>
+  </dialog>
+
+  <!-- Confirm Bulk Close Dialog -->
+  <dialog id="confirmDialog" class="md-dialog">
+    <div class="dialog-header">
+      <h2 id="confirmTitle">Confirm Action</h2>
+    </div>
+    <div class="dialog-body">
+      <p id="confirmMessage" class="confirm-message"></p>
+    </div>
+    <div class="dialog-footer">
+      <button id="btnConfirmCancel" class="btn btn-text" type="button">Cancel</button>
+      <button id="btnConfirmOk" class="btn btn-danger-tonal" type="button">Close Tabs</button>
+    </div>
+  </dialog>
+
+  <!-- Snackbar Notification -->
+  <div id="snackbar" class="snackbar" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

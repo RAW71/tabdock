@@ -1,0 +1,530 @@
+/* Google Material Design 3 + VS Code Style Themes — Light & Dark */
+
+:root {
+  --md-font-sans: "Google Sans", "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+  --md-font-mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+
+  --md-shape-xs: 4px;
+  --md-shape-sm: 8px;
+  --md-shape-md: 12px;
+  --md-shape-lg: 16px;
+  --md-shape-xl: 24px;
+  --md-shape-pill: 9999px;
+
+  --md-motion-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-duration-fast: 140ms;
+  --md-duration-med: 220ms;
+}
+
+/* Light Baseline (Material Design 3 Light) */
+:root,
+:root[data-color-scheme="light"],
+:root[data-resolved-theme="light"] {
+  color-scheme: light;
+
+  --md-sys-color-primary: #0b57d0;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #d3e3fd;
+  --md-sys-color-on-primary-container: #041e49;
+
+  --md-sys-color-secondary: #00639b;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #c2e7ff;
+  --md-sys-color-on-secondary-container: #001d35;
+
+  --md-sys-color-tertiary: #146c2e;
+  --md-sys-color-tertiary-container: #c4eed0;
+  --md-sys-color-on-tertiary-container: #072711;
+
+  --md-sys-color-error: #b3261e;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #f9dedc;
+  --md-sys-color-on-error-container: #410e0b;
+
+  --md-sys-color-warning: #8f4e00;
+  --md-sys-color-warning-container: #ffddb8;
+  --md-sys-color-on-warning-container: #2e1500;
+
+  --md-sys-color-surface: #ffffff;
+  --md-sys-color-surface-dim: #f0f4f9;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f8fafd;
+  --md-sys-color-surface-container: #f0f4f9;
+  --md-sys-color-surface-container-high: #e9eef6;
+  --md-sys-color-surface-container-highest: #dde3ea;
+
+  --md-sys-color-on-surface: #1f1f1f;
+  --md-sys-color-on-surface-variant: #444746;
+  --md-sys-color-outline: #747775;
+  --md-sys-color-outline-variant: #c4c7c5;
+
+  --md-sys-color-inverse-surface: #303030;
+  --md-sys-color-inverse-on-surface: #f2f2f2;
+
+  --md-sys-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.08), 0 1px 3px 1px rgba(0, 0, 0, 0.04);
+  --md-sys-elevation-2: 0 2px 6px 2px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --md-sys-elevation-3: 0 6px 18px 2px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.08);
+
+  --md-state-hover: rgba(31, 31, 31, 0.06);
+  --md-state-active: rgba(11, 87, 208, 0.12);
+
+  /* Tonal Tag Chips (Light) */
+  --tag-blue-bg: #d3e3fd;
+  --tag-blue-fg: #041e49;
+  --tag-rose-bg: #fce8e6;
+  --tag-rose-fg: #7c1813;
+  --tag-amber-bg: #fef0d3;
+  --tag-amber-fg: #5c3300;
+  --tag-emerald-bg: #d2f2dc;
+  --tag-emerald-fg: #0b3d1e;
+  --tag-violet-bg: #ece3fd;
+  --tag-violet-fg: #311068;
+  --tag-teal-bg: #d0f2f4;
+  --tag-teal-fg: #00383e;
+  --tag-indigo-bg: #dfe2ff;
+  --tag-indigo-fg: #131b5c;
+  --tag-slate-bg: #e1e5ea;
+  --tag-slate-fg: #2b3036;
+}
+
+/* Dark Baseline (Material Design 3 Dark) */
+:root[data-color-scheme="dark"],
+:root[data-resolved-theme="dark"] {
+  color-scheme: dark;
+
+  --md-sys-color-primary: #a8c7fa;
+  --md-sys-color-on-primary: #062e6f;
+  --md-sys-color-primary-container: #0842a0;
+  --md-sys-color-on-primary-container: #d3e3fd;
+
+  --md-sys-color-secondary: #7fcfff;
+  --md-sys-color-on-secondary: #003355;
+  --md-sys-color-secondary-container: #004a77;
+  --md-sys-color-on-secondary-container: #c2e7ff;
+
+  --md-sys-color-tertiary: #6dd58c;
+  --md-sys-color-tertiary-container: #0f5223;
+  --md-sys-color-on-tertiary-container: #c4eed0;
+
+  --md-sys-color-error: #f2b8b5;
+  --md-sys-color-on-error: #601410;
+  --md-sys-color-error-container: #8c1d18;
+  --md-sys-color-on-error-container: #f9dedc;
+
+  --md-sys-color-warning: #ffb86c;
+  --md-sys-color-warning-container: #5c3200;
+  --md-sys-color-on-warning-container: #ffddb8;
+
+  --md-sys-color-surface: #131314;
+  --md-sys-color-surface-dim: #0e0e0f;
+  --md-sys-color-surface-container-lowest: #0e0e0f;
+  --md-sys-color-surface-container-low: #1b1b1d;
+  --md-sys-color-surface-container: #1e1f20;
+  --md-sys-color-surface-container-high: #282a2c;
+  --md-sys-color-surface-container-highest: #333537;
+
+  --md-sys-color-on-surface: #e3e3e3;
+  --md-sys-color-on-surface-variant: #c4c7c5;
+  --md-sys-color-outline: #8e918f;
+  --md-sys-color-outline-variant: #444746;
+
+  --md-sys-color-inverse-surface: #e3e3e3;
+  --md-sys-color-inverse-on-surface: #1f1f1f;
+
+  --md-sys-elevation-1: 0 1px 3px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --md-sys-elevation-2: 0 3px 8px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.35);
+  --md-sys-elevation-3: 0 8px 24px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.45);
+
+  --md-state-hover: rgba(227, 227, 227, 0.08);
+  --md-state-active: rgba(168, 199, 250, 0.16);
+
+  /* Tonal Tag Chips (Dark) */
+  --tag-blue-bg: #16376c;
+  --tag-blue-fg: #d3e3fd;
+  --tag-rose-bg: #5c1c19;
+  --tag-rose-fg: #f9dedc;
+  --tag-amber-bg: #4d3006;
+  --tag-amber-fg: #ffddb8;
+  --tag-emerald-bg: #114322;
+  --tag-emerald-fg: #c4eed0;
+  --tag-violet-bg: #3d2170;
+  --tag-violet-fg: #e9ddff;
+  --tag-teal-bg: #073e44;
+  --tag-teal-fg: #b8f1f5;
+  --tag-indigo-bg: #222b66;
+  --tag-indigo-fg: #dfe2ff;
+  --tag-slate-bg: #32363b;
+  --tag-slate-fg: #dde3ea;
+}
+
+/* ==================== VS CODE STYLE THEMES ==================== */
+
+/* VS Code Dark Modern */
+:root[data-resolved-theme="vscode-dark"] {
+  --md-sys-color-primary: #0078d4;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #04395e;
+  --md-sys-color-on-primary-container: #d7eeff;
+
+  --md-sys-color-secondary: #4fc1ff;
+  --md-sys-color-on-secondary: #00273f;
+  --md-sys-color-secondary-container: #094771;
+  --md-sys-color-on-secondary-container: #d8f1ff;
+
+  --md-sys-color-tertiary: #4ec9b0;
+  --md-sys-color-tertiary-container: #134a3f;
+  --md-sys-color-on-tertiary-container: #c5f7ec;
+
+  --md-sys-color-error: #f14c4c;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #5a1d1d;
+  --md-sys-color-on-error-container: #ffd6d6;
+
+  --md-sys-color-surface: #1f1f1f;
+  --md-sys-color-surface-dim: #181818;
+  --md-sys-color-surface-container-lowest: #181818;
+  --md-sys-color-surface-container-low: #1f1f1f;
+  --md-sys-color-surface-container: #252526;
+  --md-sys-color-surface-container-high: #2b2b2b;
+  --md-sys-color-surface-container-highest: #313131;
+
+  --md-sys-color-on-surface: #cccccc;
+  --md-sys-color-on-surface-variant: #9d9d9d;
+  --md-sys-color-outline: #6b6b6b;
+  --md-sys-color-outline-variant: #2b2b2b;
+
+  --md-state-hover: rgba(255, 255, 255, 0.06);
+  --md-state-active: rgba(0, 120, 212, 0.22);
+}
+
+/* VS Code Light Modern */
+:root[data-resolved-theme="vscode-light"] {
+  --md-sys-color-primary: #005fb8;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #d6ebff;
+  --md-sys-color-on-primary-container: #002952;
+
+  --md-sys-color-secondary: #007acc;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #cce8ff;
+  --md-sys-color-on-secondary-container: #002b47;
+
+  --md-sys-color-tertiary: #16825d;
+  --md-sys-color-tertiary-container: #d2f2e6;
+  --md-sys-color-on-tertiary-container: #083b29;
+
+  --md-sys-color-surface: #ffffff;
+  --md-sys-color-surface-dim: #f3f3f3;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f8f8f8;
+  --md-sys-color-surface-container: #f3f3f3;
+  --md-sys-color-surface-container-high: #ececec;
+  --md-sys-color-surface-container-highest: #e4e6eb;
+
+  --md-sys-color-on-surface: #3b3b3b;
+  --md-sys-color-on-surface-variant: #616161;
+  --md-sys-color-outline: #8c8c8c;
+  --md-sys-color-outline-variant: #e5e5e5;
+
+  --md-state-hover: rgba(0, 0, 0, 0.05);
+  --md-state-active: rgba(0, 95, 184, 0.12);
+}
+
+/* VS Code One Dark Pro */
+:root[data-resolved-theme="vscode-onedark"] {
+  --md-sys-color-primary: #61afef;
+  --md-sys-color-on-primary: #181a1f;
+  --md-sys-color-primary-container: #26425b;
+  --md-sys-color-on-primary-container: #d2ebff;
+
+  --md-sys-color-secondary: #c678dd;
+  --md-sys-color-on-secondary: #1e1524;
+  --md-sys-color-secondary-container: #3e2849;
+  --md-sys-color-on-secondary-container: #f0dbff;
+
+  --md-sys-color-tertiary: #98c379;
+  --md-sys-color-tertiary-container: #2c3f24;
+  --md-sys-color-on-tertiary-container: #dff5d0;
+
+  --md-sys-color-error: #e06c75;
+  --md-sys-color-on-error: #2b1013;
+  --md-sys-color-error-container: #53262b;
+  --md-sys-color-on-error-container: #ffd9dc;
+
+  --md-sys-color-surface: #282c34;
+  --md-sys-color-surface-dim: #21252b;
+  --md-sys-color-surface-container-lowest: #21252b;
+  --md-sys-color-surface-container-low: #252931;
+  --md-sys-color-surface-container: #2c313c;
+  --md-sys-color-surface-container-high: #323844;
+  --md-sys-color-surface-container-highest: #3b4048;
+
+  --md-sys-color-on-surface: #abb2bf;
+  --md-sys-color-on-surface-variant: #828997;
+  --md-sys-color-outline: #5c6370;
+  --md-sys-color-outline-variant: #3a3f4b;
+
+  --md-state-hover: rgba(171, 178, 191, 0.08);
+  --md-state-active: rgba(97, 175, 239, 0.16);
+}
+
+/* VS Code Tokyo Night */
+:root[data-resolved-theme="vscode-tokyo-night"] {
+  --md-sys-color-primary: #7aa2f7;
+  --md-sys-color-on-primary: #15161e;
+  --md-sys-color-primary-container: #283457;
+  --md-sys-color-on-primary-container: #dce6ff;
+
+  --md-sys-color-secondary: #7dcfff;
+  --md-sys-color-on-secondary: #102533;
+  --md-sys-color-secondary-container: #20374d;
+  --md-sys-color-on-secondary-container: #d2f0ff;
+
+  --md-sys-color-tertiary: #9ece6a;
+  --md-sys-color-tertiary-container: #283a22;
+  --md-sys-color-on-tertiary-container: #dff5c7;
+
+  --md-sys-color-error: #f7768e;
+  --md-sys-color-on-error: #2d1118;
+  --md-sys-color-error-container: #4d222d;
+  --md-sys-color-on-error-container: #ffd9e0;
+
+  --md-sys-color-surface: #1a1b26;
+  --md-sys-color-surface-dim: #16161e;
+  --md-sys-color-surface-container-lowest: #16161e;
+  --md-sys-color-surface-container-low: #1d1e2b;
+  --md-sys-color-surface-container: #24283b;
+  --md-sys-color-surface-container-high: #292e42;
+  --md-sys-color-surface-container-highest: #333952;
+
+  --md-sys-color-on-surface: #c0caf5;
+  --md-sys-color-on-surface-variant: #9aa5ce;
+  --md-sys-color-outline: #565f89;
+  --md-sys-color-outline-variant: #2f3549;
+
+  --md-state-hover: rgba(192, 202, 245, 0.08);
+  --md-state-active: rgba(122, 162, 247, 0.18);
+}
+
+/* VS Code Dracula */
+:root[data-resolved-theme="vscode-dracula"] {
+  --md-sys-color-primary: #bd93f9;
+  --md-sys-color-on-primary: #1e1f29;
+  --md-sys-color-primary-container: #443766;
+  --md-sys-color-on-primary-container: #efe4ff;
+
+  --md-sys-color-secondary: #8be9fd;
+  --md-sys-color-on-secondary: #0d2b33;
+  --md-sys-color-secondary-container: #254652;
+  --md-sys-color-on-secondary-container: #d8f8ff;
+
+  --md-sys-color-tertiary: #50fa7b;
+  --md-sys-color-tertiary-container: #1b4728;
+  --md-sys-color-on-tertiary-container: #c7ffd4;
+
+  --md-sys-color-error: #ff5555;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #5c1f24;
+  --md-sys-color-on-error-container: #ffd8d8;
+
+  --md-sys-color-surface: #282a36;
+  --md-sys-color-surface-dim: #21222c;
+  --md-sys-color-surface-container-lowest: #21222c;
+  --md-sys-color-surface-container-low: #282a36;
+  --md-sys-color-surface-container: #313444;
+  --md-sys-color-surface-container-high: #383b4d;
+  --md-sys-color-surface-container-highest: #44475a;
+
+  --md-sys-color-on-surface: #f8f8f2;
+  --md-sys-color-on-surface-variant: #b8c2dc;
+  --md-sys-color-outline: #6272a4;
+  --md-sys-color-outline-variant: #44475a;
+
+  --md-state-hover: rgba(248, 248, 242, 0.07);
+  --md-state-active: rgba(189, 147, 249, 0.18);
+}
+
+/* VS Code Monokai */
+:root[data-resolved-theme="vscode-monokai"] {
+  --md-sys-color-primary: #a6e22e;
+  --md-sys-color-on-primary: #1e1f1c;
+  --md-sys-color-primary-container: #3b4b1a;
+  --md-sys-color-on-primary-container: #e8ffba;
+
+  --md-sys-color-secondary: #66d9ef;
+  --md-sys-color-on-secondary: #12292e;
+  --md-sys-color-secondary-container: #1f4852;
+  --md-sys-color-on-secondary-container: #cff6ff;
+
+  --md-sys-color-tertiary: #fd971f;
+  --md-sys-color-tertiary-container: #4f310d;
+  --md-sys-color-on-tertiary-container: #ffe2bd;
+
+  --md-sys-color-error: #f92672;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #5c1430;
+  --md-sys-color-on-error-container: #ffd4e3;
+
+  --md-sys-color-surface: #272822;
+  --md-sys-color-surface-dim: #1e1f1c;
+  --md-sys-color-surface-container-lowest: #1e1f1c;
+  --md-sys-color-surface-container-low: #272822;
+  --md-sys-color-surface-container: #2e2f29;
+  --md-sys-color-surface-container-high: #383931;
+  --md-sys-color-surface-container-highest: #414339;
+
+  --md-sys-color-on-surface: #f8f8f2;
+  --md-sys-color-on-surface-variant: #b5b3a6;
+  --md-sys-color-outline: #75715e;
+  --md-sys-color-outline-variant: #3e3d32;
+
+  --md-state-hover: rgba(248, 248, 242, 0.07);
+  --md-state-active: rgba(166, 226, 46, 0.16);
+}
+
+/* VS Code GitHub Dark */
+:root[data-resolved-theme="vscode-github-dark"] {
+  --md-sys-color-primary: #58a6ff;
+  --md-sys-color-on-primary: #0d1117;
+  --md-sys-color-primary-container: #1b365d;
+  --md-sys-color-on-primary-container: #d2e6ff;
+
+  --md-sys-color-secondary: #79c0ff;
+  --md-sys-color-on-secondary: #0b2239;
+  --md-sys-color-secondary-container: #1c3d5a;
+  --md-sys-color-on-secondary-container: #d8eeff;
+
+  --md-sys-color-tertiary: #3fb950;
+  --md-sys-color-tertiary-container: #194025;
+  --md-sys-color-on-tertiary-container: #c4f2cb;
+
+  --md-sys-color-error: #f85149;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #5c1c1b;
+  --md-sys-color-on-error-container: #ffd8d6;
+
+  --md-sys-color-surface: #0d1117;
+  --md-sys-color-surface-dim: #090c10;
+  --md-sys-color-surface-container-lowest: #090c10;
+  --md-sys-color-surface-container-low: #161b22;
+  --md-sys-color-surface-container: #1b2129;
+  --md-sys-color-surface-container-high: #21262d;
+  --md-sys-color-surface-container-highest: #2b313a;
+
+  --md-sys-color-on-surface: #e6edf3;
+  --md-sys-color-on-surface-variant: #9198a1;
+  --md-sys-color-outline: #6e7681;
+  --md-sys-color-outline-variant: #30363d;
+
+  --md-state-hover: rgba(230, 237, 243, 0.07);
+  --md-state-active: rgba(88, 166, 255, 0.16);
+}
+
+/* VS Code Nord */
+:root[data-resolved-theme="vscode-nord"] {
+  --md-sys-color-primary: #88c0d0;
+  --md-sys-color-on-primary: #242933;
+  --md-sys-color-primary-container: #334a59;
+  --md-sys-color-on-primary-container: #dcf4fa;
+
+  --md-sys-color-secondary: #81a1c1;
+  --md-sys-color-on-secondary: #1e242e;
+  --md-sys-color-secondary-container: #39485e;
+  --md-sys-color-on-secondary-container: #dce8f5;
+
+  --md-sys-color-tertiary: #a3be8c;
+  --md-sys-color-tertiary-container: #384736;
+  --md-sys-color-on-tertiary-container: #e2f2d5;
+
+  --md-sys-color-error: #bf616a;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #52292f;
+  --md-sys-color-on-error-container: #fadadd;
+
+  --md-sys-color-surface: #2e3440;
+  --md-sys-color-surface-dim: #242933;
+  --md-sys-color-surface-container-lowest: #242933;
+  --md-sys-color-surface-container-low: #2e3440;
+  --md-sys-color-surface-container: #3b4252;
+  --md-sys-color-surface-container-high: #434c5e;
+  --md-sys-color-surface-container-highest: #4c566a;
+
+  --md-sys-color-on-surface: #eceff4;
+  --md-sys-color-on-surface-variant: #c2cad8;
+  --md-sys-color-outline: #7b88a1;
+  --md-sys-color-outline-variant: #434c5e;
+
+  --md-state-hover: rgba(236, 239, 244, 0.08);
+  --md-state-active: rgba(136, 192, 208, 0.18);
+}
+
+/* VS Code Solarized Dark */
+:root[data-resolved-theme="vscode-solarized-dark"] {
+  --md-sys-color-primary: #268bd2;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #0c486b;
+  --md-sys-color-on-primary-container: #d2edff;
+
+  --md-sys-color-secondary: #2aa198;
+  --md-sys-color-on-secondary: #002422;
+  --md-sys-color-secondary-container: #0e4a47;
+  --md-sys-color-on-secondary-container: #c7f7f2;
+
+  --md-sys-color-tertiary: #859900;
+  --md-sys-color-tertiary-container: #323b08;
+  --md-sys-color-on-tertiary-container: #ebf5b0;
+
+  --md-sys-color-error: #dc322f;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #5c1918;
+  --md-sys-color-on-error-container: #ffd8d6;
+
+  --md-sys-color-surface: #002b36;
+  --md-sys-color-surface-dim: #00212b;
+  --md-sys-color-surface-container-lowest: #00212b;
+  --md-sys-color-surface-container-low: #002b36;
+  --md-sys-color-surface-container: #073642;
+  --md-sys-color-surface-container-high: #0c4250;
+  --md-sys-color-surface-container-highest: #134f5e;
+
+  --md-sys-color-on-surface: #eee8d5;
+  --md-sys-color-on-surface-variant: #93a1a1;
+  --md-sys-color-outline: #586e75;
+  --md-sys-color-outline-variant: #114552;
+
+  --md-state-hover: rgba(238, 232, 213, 0.08);
+  --md-state-active: rgba(38, 139, 210, 0.22);
+}
+
+/* VS Code Solarized Light */
+:root[data-resolved-theme="vscode-solarized-light"] {
+  --md-sys-color-primary: #268bd2;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #d2e8f7;
+  --md-sys-color-on-primary-container: #083757;
+
+  --md-sys-color-secondary: #2aa198;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #cbeee9;
+  --md-sys-color-on-secondary-container: #083b37;
+
+  --md-sys-color-tertiary: #859900;
+  --md-sys-color-tertiary-container: #e8efc2;
+  --md-sys-color-on-tertiary-container: #2c3300;
+
+  --md-sys-color-surface: #fdf6e3;
+  --md-sys-color-surface-dim: #eee8d5;
+  --md-sys-color-surface-container-lowest: #fdf6e3;
+  --md-sys-color-surface-container-low: #f7f0dc;
+  --md-sys-color-surface-container: #eee8d5;
+  --md-sys-color-surface-container-high: #e4decb;
+  --md-sys-color-surface-container-highest: #dcd5c1;
+
+  --md-sys-color-on-surface: #073642;
+  --md-sys-color-on-surface-variant: #586e75;
+  --md-sys-color-outline: #839496;
+  --md-sys-color-outline-variant: #d6ceb6;
+
+  --md-state-hover: rgba(7, 54, 66, 0.06);
+  --md-state-active: rgba(38, 139, 210, 0.14);
+}

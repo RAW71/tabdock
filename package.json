@@ -1,0 +1,10 @@
+{
+  "name": "tabdock-edge-extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TabDock Edge extension: per-profile #keyword & app-wise tab organizer, task manager, and Material Design 3 + VS Code themes",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}
